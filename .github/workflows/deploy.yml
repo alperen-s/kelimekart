@@ -21,7 +21,7 @@ jobs:
           server: ${{ secrets.FTP_SERVER || vars.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME || vars.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD || vars.FTP_PASSWORD }}
-          server-dir: ./
+          server-dir: public_html/kelime/
           exclude: |
             **/.git*
             **/.git*/**
