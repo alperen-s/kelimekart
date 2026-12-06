@@ -128,7 +128,7 @@ const doneToday=()=>S.done[today()]||0;
 const streakNow=()=>(S.last>=today()-1)?S.streak:0;
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const deckWords=d=>d==='ALL'?WORDS:d==='X'?WORDS.filter(w=>w.x):(BOOK[d]?BOOK[d].map(i=>BYID[i]):WORDS.filter(w=>w.deck===d));
-const SHORT={NL14:'🦠',NL12:'🔋',NL11:'💡',NL10:'🌋',NL9:'📌',NL8:'🍊',NL7:'🦩',KK:'📖',NL1:'🎓',NL2:'✉️',NL3:'👨‍👦',NL4:'✈️',NL5:'📝',NL6:'🏰',A1:'A1',A2:'A2',B1:'B1',B2:'B2',YDSX:'⭐',YOKX:'YÖK',YDS:'YDS',PV:'PV',BAG:'∞',ARS:'ARŞ',AKD:'AWL',ILR:'C1',X:'⭐'};
+const SHORT={NL17:'📋',NL16:'🔭',NL15:'🏴‍☠️',NL14:'🦠',NL12:'🔋',NL11:'💡',NL10:'🌋',NL9:'📌',NL8:'🍊',NL7:'🦩',KK:'📖',NL1:'🎓',NL2:'✉️',NL3:'👨‍👦',NL4:'✈️',NL5:'📝',NL6:'🏰',A1:'A1',A2:'A2',B1:'B1',B2:'B2',YDSX:'⭐',YOKX:'YÖK',YDS:'YDS',PV:'PV',BAG:'∞',ARS:'ARŞ',AKD:'AWL',ILR:'C1',X:'⭐'};
 const deckInfo=id=>id==='X'?{id:'X',name:'Tüm Çıkmış Kelimeler',desc:'Tüm setlerde sınavda çıkmış olarak işaretli kelimeler',color:'#f59e0b'}:DECKS.find(d=>d.id===id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\.\.\./g,' '));u.lang='en-US';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
