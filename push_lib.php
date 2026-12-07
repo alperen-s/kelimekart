@@ -46,7 +46,7 @@ function kk_jwt($endpoint) {
 // Yük (payload) yok: servis çalışanı uyanır ve kelimeyi lock.php'den kendisi çeker.
 function kk_send($endpoint) {
   [$jwt, $pub] = kk_jwt($endpoint);
-  $hdr = ["TTL: 3600", "Urgency: high", "Topic: kelimekart", "Content-Length: 0", "Authorization: vapid t=$jwt, k=$pub"];
+  $hdr = ["TTL: 600", "Urgency: high", "Topic: kelimekart", "Content-Length: 0", "Authorization: vapid t=$jwt, k=$pub"];
   if (function_exists('curl_init')) {
     $ch = curl_init($endpoint);
     curl_setopt_array($ch, [CURLOPT_POST => true, CURLOPT_POSTFIELDS => '', CURLOPT_HTTPHEADER => $hdr, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 15]);

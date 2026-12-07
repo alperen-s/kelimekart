@@ -44,7 +44,7 @@ if ($a === 'sub') {
   $eh = kk_ehash($s['endpoint']);
   $rec['subs'][$eh] = ['endpoint' => $s['endpoint'], 't' => time()];
   $c = $in['cfg'] ?? [];
-  $rec['cfg'] = ['every' => max(15, min(480, (int)($c['every'] ?? 60))), 'from' => max(0, min(23, (int)($c['from'] ?? 8))), 'to' => max(1, min(24, (int)($c['to'] ?? 23)))];
+  $rec['cfg'] = ['every' => max(1, min(30, (int)($c['every'] ?? 10))), 'from' => max(0, min(23, (int)($c['from'] ?? 8))), 'to' => max(1, min(24, (int)($c['to'] ?? 23)))];
   setlock($rec, $in);
   kk_write($f, $rec);
   $idx = kk_read(KK_DIR . '/_subs.json') ?: []; $idx[$eh] = basename($f); kk_write(KK_DIR . '/_subs.json', $idx);
