@@ -9,7 +9,7 @@ foreach (array_unique(array_values($idx)) as $bn) {
   $rec = kk_read($f); if (!$rec || empty($rec['subs'])) continue;
   $c = $rec['cfg'] ?? ['every' => 10, 'from' => 8, 'to' => 23];
   if ($h < $c['from'] || $h >= $c['to']) continue;
-  if ($now - (int)($rec['last'] ?? 0) < $c['every'] * 60 - 25) continue;
+  if ($now - (int)($rec['last'] ?? 0) < min(30, (int)$c['every']) * 60 - 25) continue;
   $sent += kk_push_user($f, $rec);
   $rec['last'] = $now; kk_write($f, $rec);
 }
