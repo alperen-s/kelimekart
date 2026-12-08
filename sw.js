@@ -1,5 +1,5 @@
 // KelimeKart servis çalışanı: kilit ekranı kelime bildirimleri
-const V='kk-sw-1';
+const V='kk-sw-2';
 self.addEventListener('install',e=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 async function lockApi(body){const sub=await self.registration.pushManager.getSubscription();if(!sub)return null;

@@ -34,6 +34,12 @@ if ($a === 'save') {
   setlock($rec, $in);
   $n = (int)($in['lgn'] ?? 0);
   if ($n > 0 && !empty($rec['lg'])) $rec['lg'] = array_slice($rec['lg'], $n);
+  if (isset($in['nk']) && is_array($in['nk'])) {
+    $k = [];
+    foreach (array_slice($in['nk'], 0, 20000) as $id) $k[(string)$id] = 1;
+    foreach (($rec['lg'] ?? []) as $g) if (!empty($g[1])) $k[$g[0]] = 1; // henüz uygulamaya işlenmemiş "Biliyorum"lar
+    $rec['known'] = $k;
+  }
   kk_write($f, $rec);
   out(['ok'=>true]);
 }
